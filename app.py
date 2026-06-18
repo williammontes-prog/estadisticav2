@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 from pandas.api.types import is_numeric_dtype
+import plotly.express as px
 
 st.set_page_config(
     page_title="Análisis de Frecuencias",
@@ -12,9 +13,19 @@ st.title("📊 Generador de Tablas de Frecuencia y Gráficos")
 
 # Cargar archivo
 archivo = st.file_uploader(
-    "Seleccione un archivo CSV o Excel",
-    type=["csv", "xlsx"]
+    "Seleccione un archivo"
 )
+
+if archivo is not None:
+
+    extension = archivo.name.split(".")[-1].lower()
+
+    if extension not in ["csv", "xlsx"]:
+        st.warning(
+            "⚠️ Archivo no válido. Solo se permiten archivos CSV y Excel."
+        )
+        archivo = None
+        st.stop()
 
 if archivo is not None:
 
@@ -27,6 +38,23 @@ if archivo is not None:
             df = pd.read_excel(archivo)
 
         st.success("Archivo cargado correctamente")
+
+# Dimensiones del dataset
+        filas, columnas = df.shape
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+         st.metric(
+        label="📄 Número de filas",
+        value=filas
+    )
+
+        with col2:
+         st.metric(
+        label="📊 Número de columnas",
+        value=columnas
+         )
 
         st.subheader("Vista previa del Dataset")
         st.dataframe(df.head())
@@ -106,6 +134,8 @@ if archivo is not None:
 
                 ax.set_xlabel(columna)
                 ax.set_ylabel("Frecuencia")
+
+             
 
             # Barras horizontales
             elif tipo_grafico == "Barras Horizontales":
