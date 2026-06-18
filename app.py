@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 from pandas.api.types import is_numeric_dtype
-import plotly.express as px
+
 
 st.set_page_config(
     page_title="Análisis de Frecuencias",
